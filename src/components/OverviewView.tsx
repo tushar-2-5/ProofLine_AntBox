@@ -187,61 +187,112 @@ export function OverviewView({
         )}
       </div>
 
-      <div className="rounded-xl border border-[#E5EAF1] bg-white shadow-2xs overflow-hidden">
-        <div className="flex items-center justify-between border-b border-[#E5EAF1] px-5 py-3.5">
-          <h2 className="text-sm font-semibold text-[#152238]">
-            Invoice review queue
-          </h2>
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div className="lg:col-span-8 rounded-xl border border-[#E3E9F2] bg-white shadow-2xs overflow-hidden">
+          <div className="flex items-center justify-between border-b border-[#E3E9F2] px-5 py-3.5">
+            <h2 className="text-sm font-semibold text-[#152238]">
+              Invoice review queue
+            </h2>
+            <button
+              type="button"
+              onClick={() => onNavigate('inbox')}
+              className="text-xs font-medium text-[#5146F5] hover:underline cursor-pointer"
+            >
+              Filter &amp; search ({invoices.length})
+            </button>
+          </div>
+          <div className="overflow-x-auto">
+            <table className="min-w-full divide-y divide-[#E3E9F2] text-left text-sm">
+              <thead className="bg-[#F3F6FC] text-[11px] font-semibold uppercase tracking-wider text-[#69778C]">
+                <tr>
+                  <th className="px-5 py-2.5">Invoice #</th>
+                  <th className="px-5 py-2.5">Vendor</th>
+                  <th className="px-5 py-2.5">Amount</th>
+                  <th className="px-5 py-2.5">Status</th>
+                  <th className="px-5 py-2.5 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E3E9F2]/70">
+                {invoices.map((inv) => (
+                  <tr
+                    key={inv.id}
+                    onClick={() => onOpenInvoice(inv.id)}
+                    className="hover:bg-[#F3F6FC]/70 transition-colors cursor-pointer"
+                  >
+                    <td className="px-5 py-3 font-mono text-xs font-medium text-[#152238] whitespace-nowrap">
+                      {inv.invoiceNumber}
+                    </td>
+                    <td className="px-5 py-3 font-medium text-[#152238] whitespace-nowrap">
+                      {inv.supplier}
+                    </td>
+                    <td className="px-5 py-3 font-semibold text-[#152238] tabular-nums whitespace-nowrap">
+                      $
+                      {inv.amount.toLocaleString('en-US', {
+                        minimumFractionDigits: 2,
+                      })}
+                    </td>
+                    <td className="px-5 py-3 whitespace-nowrap">
+                      <InvoiceStatusBadge status={inv.status} />
+                    </td>
+                    <td className="px-5 py-3 text-right whitespace-nowrap">
+                      <span className="text-xs font-semibold text-[#5146F5]">
+                        Review →
+                      </span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div className="lg:col-span-4 rounded-xl border border-[#DC5260]/25 bg-white p-5 shadow-2xs flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between">
+              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#DC5260]">
+                Priority risks
+              </span>
+              <AlertTriangle className="h-4 w-4 text-[#DC5260]" />
+            </div>
+            <p className="mt-2 text-2xl font-semibold text-[#152238] tabular-nums">
+              {needsReviewCount} active exception
+              {needsReviewCount === 1 ? '' : 's'}
+            </p>
+            <div className="mt-3 space-y-2">
+              {invoices
+                .filter((i) => i.status === 'needs_review')
+                .map((inv) => (
+                  <button
+                    key={inv.id}
+                    type="button"
+                    onClick={() => onOpenInvoice(inv.id)}
+                    className="w-full rounded-lg border border-[#E3E9F2] bg-[#F3F6FC] p-3 text-left hover:border-[#DC5260]/40 transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center justify-between text-xs">
+                      <span className="font-semibold text-[#152238]">
+                        {inv.invoiceNumber}
+                      </span>
+                      <span className="font-semibold text-[#152238] tabular-nums">
+                        $
+                        {inv.amount.toLocaleString('en-US', {
+                          minimumFractionDigits: 2,
+                        })}
+                      </span>
+                    </div>
+                    <p className="mt-0.5 text-[11px] text-[#69778C]">
+                      {inv.riskReason}
+                    </p>
+                  </button>
+                ))}
+            </div>
+          </div>
           <button
             type="button"
-            onClick={() => onNavigate('inbox')}
-            className="text-xs font-medium text-[#465CF5] hover:underline cursor-pointer"
+            onClick={() => onNavigate('exceptions')}
+            className="mt-4 w-full rounded-lg bg-[#DC5260]/10 px-3 py-2 text-xs font-semibold text-[#DC5260] hover:bg-[#DC5260]/15 transition-colors cursor-pointer"
           >
-            Filter &amp; search ({invoices.length})
+            View all exceptions →
           </button>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="min-w-full divide-y divide-[#E5EAF1] text-left text-sm">
-            <thead className="bg-[#F5F7FB] text-[11px] font-semibold uppercase tracking-wider text-[#68758A]">
-              <tr>
-                <th className="px-5 py-2.5">Supplier</th>
-                <th className="px-5 py-2.5">Invoice #</th>
-                <th className="px-5 py-2.5">Amount</th>
-                <th className="px-5 py-2.5">Status</th>
-                <th className="px-5 py-2.5 text-right">Action</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-[#E5EAF1]/70">
-              {invoices.map((inv) => (
-                <tr
-                  key={inv.id}
-                  onClick={() => onOpenInvoice(inv.id)}
-                  className="hover:bg-[#F5F7FB]/80 transition-colors cursor-pointer"
-                >
-                  <td className="px-5 py-3 font-medium text-[#152238] whitespace-nowrap">
-                    {inv.supplier}
-                  </td>
-                  <td className="px-5 py-3 font-mono text-xs text-[#68758A] whitespace-nowrap">
-                    {inv.invoiceNumber}
-                  </td>
-                  <td className="px-5 py-3 font-semibold text-[#152238] tabular-nums whitespace-nowrap">
-                    $
-                    {inv.amount.toLocaleString('en-US', {
-                      minimumFractionDigits: 2,
-                    })}
-                  </td>
-                  <td className="px-5 py-3 whitespace-nowrap">
-                    <InvoiceStatusBadge status={inv.status} />
-                  </td>
-                  <td className="px-5 py-3 text-right whitespace-nowrap">
-                    <span className="text-xs font-medium text-[#465CF5]">
-                      Review →
-                    </span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
         </div>
       </div>
 
