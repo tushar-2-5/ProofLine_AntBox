@@ -213,6 +213,64 @@ export function OverviewView({
         )}
       </div>
 
+      <div className="rounded-xl border border-[#E5EAF1] bg-white shadow-2xs overflow-hidden">
+        <div className="flex items-center justify-between border-b border-[#E5EAF1] px-5 py-3.5">
+          <h2 className="text-sm font-semibold text-[#152238]">
+            Invoice review queue
+          </h2>
+          <button
+            type="button"
+            onClick={() => onNavigate('inbox')}
+            className="text-xs font-medium text-[#465CF5] hover:underline cursor-pointer"
+          >
+            Filter &amp; search ({invoices.length})
+          </button>
+        </div>
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-[#E5EAF1] text-left text-sm">
+            <thead className="bg-[#F5F7FB] text-[11px] font-semibold uppercase tracking-wider text-[#68758A]">
+              <tr>
+                <th className="px-5 py-2.5">Supplier</th>
+                <th className="px-5 py-2.5">Invoice #</th>
+                <th className="px-5 py-2.5">Amount</th>
+                <th className="px-5 py-2.5">Status</th>
+                <th className="px-5 py-2.5 text-right">Action</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-[#E5EAF1]/70">
+              {invoices.map((inv) => (
+                <tr
+                  key={inv.id}
+                  onClick={() => onOpenInvoice(inv.id)}
+                  className="hover:bg-[#F5F7FB]/80 transition-colors cursor-pointer"
+                >
+                  <td className="px-5 py-3 font-medium text-[#152238] whitespace-nowrap">
+                    {inv.supplier}
+                  </td>
+                  <td className="px-5 py-3 font-mono text-xs text-[#68758A] whitespace-nowrap">
+                    {inv.invoiceNumber}
+                  </td>
+                  <td className="px-5 py-3 font-semibold text-[#152238] tabular-nums whitespace-nowrap">
+                    $
+                    {inv.amount.toLocaleString('en-US', {
+                      minimumFractionDigits: 2,
+                    })}
+                  </td>
+                  <td className="px-5 py-3 whitespace-nowrap">
+                    <InvoiceStatusBadge status={inv.status} />
+                  </td>
+                  <td className="px-5 py-3 text-right whitespace-nowrap">
+                    <span className="text-xs font-medium text-[#465CF5]">
+                      Review →
+                    </span>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <div className="rounded-xl border border-[#E5EAF1] bg-white shadow-2xs">
         <div className="flex items-center justify-between border-b border-[#E5EAF1] px-5 py-3.5">
           <h2 className="text-sm font-semibold text-[#152238]">

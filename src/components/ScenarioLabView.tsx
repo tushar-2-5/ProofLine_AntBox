@@ -106,32 +106,35 @@ export function ScenarioLabView({
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        {SCENARIOS.map((sc) => (
+        {SCENARIOS.map((sc, idx) => (
           <div
             key={sc.id}
-            className="rounded-xl border border-slate-200 bg-white p-5 flex flex-col justify-between"
+            className="rounded-xl border border-[#E5EAF1] bg-white p-5 flex flex-col justify-between shadow-2xs hover:border-[#465CF5]/40 transition-colors"
           >
             <div>
               <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-xs font-semibold text-[#68758A]">
+                  SCENARIO {String(idx + 1).padStart(2, '0')}
+                </span>
                 <span
-                  className={`rounded-md px-2 py-0.5 text-xs font-medium ${sc.badgeClass}`}
+                  className={`rounded-md px-2 py-0.5 text-[11px] font-medium ${sc.badgeClass}`}
                 >
                   {sc.badge}
                 </span>
               </div>
-              <h2 className="mt-2.5 text-sm font-semibold text-slate-900">
+              <h2 className="mt-2.5 text-sm font-semibold text-[#152238]">
                 {sc.title}
               </h2>
-              <p className="mt-1 text-xs leading-relaxed text-slate-600">
+              <p className="mt-1 text-xs leading-relaxed text-[#68758A]">
                 {sc.description}
               </p>
             </div>
 
-            <div className="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+            <div className="mt-4 pt-3 border-t border-[#E5EAF1] flex items-center justify-between">
               <button
                 type="button"
                 onClick={() => onLoadScenario(sc.id)}
-                className="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-600 hover:text-indigo-700 cursor-pointer"
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#465CF5] hover:text-[#384ce0] cursor-pointer"
               >
                 Load scenario
                 <ArrowRight className="h-3.5 w-3.5" />
