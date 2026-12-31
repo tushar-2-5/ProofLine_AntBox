@@ -1,4 +1,5 @@
-import { ArrowRight, FlaskConical, RotateCcw } from 'lucide-react';
+import { ArrowRight, RotateCcw } from 'lucide-react';
+import { PageHeader } from './PageHeader';
 
 interface ScenarioLabViewProps {
   onLoadScenario: (scenarioId: string) => void;
@@ -78,32 +79,22 @@ export function ScenarioLabView({
 }: ScenarioLabViewProps) {
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <div className="flex items-center gap-2">
-            <FlaskConical className="h-5 w-5 text-indigo-600" />
-            <h1 className="text-xl font-semibold text-slate-900">
-              Scenario Lab
-            </h1>
-            <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-              Demonstration data
-            </span>
-          </div>
-          <p className="mt-1 text-sm text-slate-500">
-            Load deterministic invoice scenarios to test evidence inspection,
-            conflict resolution, overrides, and approval guardrails.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={onResetDemo}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-slate-300 bg-white px-3.5 py-2 text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer self-start"
-        >
-          <RotateCcw className="h-3.5 w-3.5" />
-          Reset all scenarios
-        </button>
-      </div>
+      <PageHeader
+        eyebrow="Interactive Test Suite"
+        title="Scenario Lab"
+        badge="Demonstration data"
+        subtitle="Load deterministic invoice scenarios to test evidence inspection, conflict resolution, overrides, and approval guardrails."
+        actions={
+          <button
+            type="button"
+            onClick={onResetDemo}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-white px-3.5 py-2 text-xs font-medium text-[#152238] hover:bg-[#F5F7FB] cursor-pointer shadow-2xs"
+          >
+            <RotateCcw className="h-3.5 w-3.5 text-[#68758A]" />
+            Reset all scenarios
+          </button>
+        }
+      />
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
         {SCENARIOS.map((sc, idx) => (

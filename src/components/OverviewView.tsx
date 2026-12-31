@@ -6,6 +6,8 @@ import {
   FileCheck2,
 } from 'lucide-react';
 import type { AuditEvent, InvoiceRecord, NavSection } from '../types/invoice';
+import { MetricCard } from './MetricCard';
+import { PageHeader } from './PageHeader';
 import { InvoiceStatusBadge } from './StatusBadge';
 
 interface OverviewViewProps {
@@ -43,30 +45,28 @@ export function OverviewView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 border-b border-[#E5EAF1] pb-4">
-        <div>
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-[#465CF5]">
-            Financial Operations Command
-          </p>
-          <h1 className="mt-1 text-2xl font-semibold tracking-tight text-[#152238]">
-            Overview
-          </h1>
-          <p className="mt-0.5 text-sm text-[#68758A]">
+      <PageHeader
+        eyebrow="Financial Operations Command"
+        title="Overview"
+        subtitle={
+          <>
             Sample workspace · Approval threshold:{' '}
             <span className="font-medium text-[#152238] tabular-nums">
               ${threshold.toLocaleString()}
             </span>
-          </p>
-        </div>
-        <button
-          type="button"
-          onClick={() => onNavigate('inbox')}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-white px-3.5 py-2 text-sm font-medium text-[#152238] hover:bg-[#F5F7FB] transition-colors cursor-pointer self-start shadow-2xs"
-        >
-          Open invoice inbox
-          <ArrowRight className="h-4 w-4 text-[#68758A]" />
-        </button>
-      </div>
+          </>
+        }
+        actions={
+          <button
+            type="button"
+            onClick={() => onNavigate('inbox')}
+            className="inline-flex items-center gap-1.5 rounded-lg border border-[#E5EAF1] bg-white px-3.5 py-2 text-sm font-medium text-[#152238] hover:bg-[#F5F7FB] transition-colors cursor-pointer shadow-2xs"
+          >
+            Open invoice inbox
+            <ArrowRight className="h-4 w-4 text-[#68758A]" />
+          </button>
+        }
+      />
 
       {showFirstReviewBanner && (
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#16866A]/25 bg-[#16866A]/5 px-4 py-3">
@@ -93,56 +93,30 @@ export function OverviewView({
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-        <div className="rounded-xl border border-[#E5EAF1] bg-white p-5 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#68758A]">
-              Needs review
-            </span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#C58A28]/10 text-[#C58A28]">
-              <AlertTriangle className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="mt-3 text-3xl font-semibold text-[#152238] tabular-nums">
-            {needsReviewCount}
-          </p>
-          <p className="mt-1 text-xs text-[#68758A]">
-            Conflicts or unreadable fields
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-[#E5EAF1] bg-white p-5 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#68758A]">
-              Ready for approval
-            </span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#465CF5]/10 text-[#465CF5]">
-              <Clock className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="mt-3 text-3xl font-semibold text-[#152238] tabular-nums">
-            {readyCount}
-          </p>
-          <p className="mt-1 text-xs text-[#68758A]">
-            Evidence matched, awaiting human sign-off
-          </p>
-        </div>
-
-        <div className="rounded-xl border border-[#E5EAF1] bg-white p-5 shadow-2xs">
-          <div className="flex items-center justify-between">
-            <span className="text-[11px] font-semibold uppercase tracking-wider text-[#68758A]">
-              Approved for review
-            </span>
-            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#16866A]/10 text-[#16866A]">
-              <FileCheck2 className="h-4 w-4" />
-            </span>
-          </div>
-          <p className="mt-3 text-3xl font-semibold text-[#152238] tabular-nums">
-            {approvedCount}
-          </p>
-          <p className="mt-1 text-xs text-[#68758A]">
-            Completed or routed to approver
-          </p>
-        </div>
+        <MetricCard
+          label="Needs review"
+          value={needsReviewCount}
+          subtext="Conflicts or unreadable fields"
+          icon={AlertTriangle}
+          tone="warning"
+          onClick={() => onNavigate('exceptions')}
+        />
+        <MetricCard
+          label="Ready for approval"
+          value={readyCount}
+          subtext="Evidence matched, awaiting sign-off"
+          icon={Clock}
+          tone="accent"
+          onClick={() => onNavigate('inbox')}
+        />
+        <MetricCard
+          label="Approved for review"
+          value={approvedCount}
+          subtext="Completed or routed to approver"
+          icon={FileCheck2}
+          tone="verified"
+          onClick={() => onNavigate('audit')}
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

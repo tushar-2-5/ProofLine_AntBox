@@ -8,6 +8,8 @@ import {
   ShieldCheck,
 } from 'lucide-react';
 import type { AuditEvent, InvoiceRecord, NavSection } from '../types/invoice';
+import { MetricCard } from './MetricCard';
+import { PageHeader } from './PageHeader';
 
 interface TrustCenterViewProps {
   invoices: InvoiceRecord[];
@@ -68,42 +70,26 @@ export function TrustCenterView({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-        <div>
-          <div className="flex items-center gap-2">
-            <h1 className="text-xl font-semibold text-slate-900">
-              Trust Center
-            </h1>
-            <span className="rounded-full bg-slate-200 px-2 py-0.5 text-[11px] font-medium text-slate-700">
-              Local demo metrics
-            </span>
-          </div>
-          <p className="text-sm text-slate-500">
-            Live evidence coverage, open risks, and human-control signals
-            computed from your workspace.
-          </p>
-        </div>
-      </div>
+      <PageHeader
+        eyebrow="AI Governance & Risk"
+        title="Trust Center"
+        badge="Local demo metrics"
+        subtitle="Live evidence coverage, open risks, and human-control signals computed from your workspace."
+      />
 
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        <button
-          type="button"
-          onClick={() => onNavigate('inbox')}
-          className="rounded-xl border border-slate-200 bg-white p-4 text-left hover:border-indigo-300 transition-colors cursor-pointer"
-        >
-          <div className="flex items-center justify-between">
-            <span className="text-xs font-medium uppercase tracking-wider text-slate-500">
-              Invoices reviewed
+        <MetricCard
+          label="Invoices reviewed"
+          value={`${completedOrRouted} / ${totalInvoices}`}
+          subtext={
+            <span className="text-[#465CF5] inline-flex items-center gap-1">
+              View invoice inbox <ArrowRight className="h-3 w-3" />
             </span>
-            <FileCheck2 className="h-4 w-4 text-indigo-600" />
-          </div>
-          <p className="mt-2 text-2xl font-semibold text-slate-900">
-            {completedOrRouted} / {totalInvoices}
-          </p>
-          <p className="mt-1 text-xs text-indigo-600 inline-flex items-center gap-1">
-            View invoice inbox <ArrowRight className="h-3 w-3" />
-          </p>
-        </button>
+          }
+          icon={FileCheck2}
+          tone="accent"
+          onClick={() => onNavigate('inbox')}
+        />
 
         <button
           type="button"
