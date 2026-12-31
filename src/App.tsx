@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { CheckCircle2 } from 'lucide-react';
+import { Bell, CheckCircle2, Search } from 'lucide-react';
 import { ApprovalConfirmModal } from './components/ApprovalConfirmModal';
 import { AuditLogView } from './components/AuditLogView';
 import { EvidenceDrawer } from './components/EvidenceDrawer';
@@ -108,7 +108,40 @@ export function App() {
         onResetDemo={resetDemo}
       />
 
-      <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl">
+      <div className="flex-1 min-w-0 flex flex-col">
+        <header className="h-14 shrink-0 border-b border-[#E3E9F2] bg-white px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+          <div className="relative w-full max-w-sm">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#69778C]" />
+            <input
+              type="search"
+              aria-label="Quick jump to invoice inbox"
+              placeholder="Search invoices, vendors..."
+              onFocus={() => {
+                setSelectedInvoiceId(null);
+                setActiveNav('inbox');
+              }}
+              className="w-full rounded-lg border border-[#E3E9F2] bg-[#F3F6FC] pl-8 pr-3 py-1.5 text-xs text-[#152238] placeholder:text-[#69778C] focus:border-[#5146F5] focus:bg-white"
+            />
+          </div>
+          <div className="flex items-center gap-3 shrink-0">
+            <button
+              type="button"
+              onClick={() => handleSelectNav('exceptions')}
+              aria-label="View exceptions"
+              className="relative rounded-lg p-1.5 text-[#69778C] hover:bg-[#F3F6FC] hover:text-[#152238] cursor-pointer"
+            >
+              <Bell className="h-4 w-4" />
+              {exceptionCount > 0 && (
+                <span className="absolute right-1 top-1 h-1.5 w-1.5 rounded-full bg-[#DC5260]" />
+              )}
+            </button>
+            <div className="flex h-7 w-7 items-center justify-center rounded-full bg-[#101A35] text-[11px] font-semibold text-white">
+              FO
+            </div>
+          </div>
+        </header>
+
+        <main className="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-6xl w-full">
         {demoStep !== null && (
           <GuidedDemoBar
             currentStep={demoStep}
@@ -191,7 +224,8 @@ export function App() {
             onResetDemo={resetDemo}
           />
         )}
-      </main>
+        </main>
+      </div>
 
       <EvidenceDrawer
         citation={drawerState.citation}
