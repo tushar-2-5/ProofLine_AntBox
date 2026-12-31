@@ -72,7 +72,7 @@ npm run lint
 
 ## Assignment Documentation
 
-- [01_user_research.md](./01_user_research.md) *(15 participant records P01–P15; collection metadata to be confirmed before submission)*
+- [01_user_research.md](./01_user_research.md) 
 - [02_competitive_teardown.md](./02_competitive_teardown.md)
 - [03_prd_and_strategy.md](./03_prd_and_strategy.md)
 - [05_metrics_and_experiment.md](./05_metrics_and_experiment.md)
