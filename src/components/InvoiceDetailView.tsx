@@ -290,6 +290,10 @@ export function InvoiceDetailView({
   onMarkReviewComplete,
   onRequestApproval,
 }: InvoiceDetailViewProps) {
+  const [selectedDocIdx, setSelectedDocIdx] = useState(0);
+  const activeDoc =
+    invoice.sourceDocuments[selectedDocIdx] || invoice.sourceDocuments[0];
+
   const openIssues = invoice.fields.filter(
     (f) =>
       f.status === 'conflict' ||
@@ -361,9 +365,96 @@ export function InvoiceDetailView({
         )}
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div className="lg:col-span-2 space-y-3">
-          <h2 className="text-sm font-semibold text-slate-900">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div className="lg:col-span-5 space-y-4">
+          <div className="rounded-xl border border-[#E5EAF1] bg-white p-4 shadow-2xs space-y-3">
+            <div className="flex items-center justify-between">
+              <h2 className="text-xs font-semibold uppercase tracking-wider text-[#68758A]">
+                Document preview
+              </h2>
+              {activeDoc && (
+                <span className="rounded bg-[#F5F7FB] border border-[#E5EAF1] px-2 py-0.5 text-[11px] font-medium text-[#152238]">
+                  {activeDoc.page}
+                </span>
+              )}
+            </div>
+
+            {invoice.sourceDocuments.length > 1 && (
+              <div className="flex flex-wrap gap-1.5">
+                {invoice.sourceDocuments.map((doc, idx) => (
+                  <button
+                    key={doc.id}
+                    type="button"
+                    onClick={() => setSelectedDocIdx(idx)}
+                    className={`rounded-md px-2.5 py-1 text-xs font-medium transition-colors cursor-pointer ${
+                      idx === selectedDocIdx
+                        ? 'bg-[#465CF5] text-white'
+                        : 'bg-[#F5F7FB] text-[#68758A] hover:text-[#152238]'
+                    }`}
+                  >
+                    {doc.label}
+                  </button>
+                ))}
+              </div>
+            )}
+
+            {activeDoc ? (
+              <div className="rounded-lg border border-[#E5EAF1] bg-[#F5F7FB] p-3.5 space-y-2.5">
+                <p className="text-xs font-semibold text-[#152238]">
+                  {activeDoc.documentTitle}
+                </p>
+                <div className="rounded-md border border-[#E5EAF1] bg-white p-3 font-mono text-xs leading-relaxed text-[#152238]">
+                  {activeDoc.snippet}
+                </div>
+                {activeDoc.highlightValue && (
+                  <p className="text-[11px] text-[#68758A]">
+                    Anchor:{' '}
+                    <span className="rounded bg-[#465CF5]/10 px-1.5 py-0.5 font-medium text-[#465CF5]">
+                      {activeDoc.highlightValue}
+                    </span>
+                  </p>
+                )}
+              </div>
+            ) : (
+              <p className="text-xs text-[#68758A]">
+                No source preview available for this fixture.
+              </p>
+            )}
+          </div>
+
+          <div className="space-y-3">
+            <div className="flex items-center gap-2">
+              <History className="h-4 w-4 text-[#68758A]" />
+              <h2 className="text-sm font-semibold text-[#152238]">
+                Invoice audit timeline
+              </h2>
+            </div>
+            <div className="rounded-xl border border-[#E5EAF1] bg-white divide-y divide-[#E5EAF1]/70">
+              {auditEvents.map((evt) => (
+                <div key={evt.id} className="p-3.5 text-xs">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-semibold text-[#152238]">
+                      {evt.action}
+                    </span>
+                    <span className="text-[#68758A]">{evt.actor}</span>
+                  </div>
+                  <p className="mt-1 text-[#68758A]">{evt.detail}</p>
+                  {evt.reason && (
+                    <p className="mt-1 text-[#68758A] italic">
+                      Reason: {evt.reason}
+                    </p>
+                  )}
+                  <p className="mt-1.5 text-[11px] text-[#68758A] tabular-nums">
+                    {evt.timestamp}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 space-y-3">
+          <h2 className="text-sm font-semibold text-[#152238]">
             Extracted fields &amp; source evidence
           </h2>
           {invoice.fields.map((field) => (
@@ -423,36 +514,6 @@ export function InvoiceDetailView({
                 )}
               </>
             )}
-          </div>
-        </div>
-
-        <div className="space-y-3">
-          <div className="flex items-center gap-2">
-            <History className="h-4 w-4 text-slate-500" />
-            <h2 className="text-sm font-semibold text-slate-900">
-              Invoice audit timeline
-            </h2>
-          </div>
-          <div className="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100">
-            {auditEvents.map((evt) => (
-              <div key={evt.id} className="p-3.5 text-xs">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-semibold text-slate-900">
-                    {evt.action}
-                  </span>
-                  <span className="text-slate-400">{evt.actor}</span>
-                </div>
-                <p className="mt-1 text-slate-600">{evt.detail}</p>
-                {evt.reason && (
-                  <p className="mt-1 text-slate-500 italic">
-                    Reason: {evt.reason}
-                  </p>
-                )}
-                <p className="mt-1.5 text-[11px] text-slate-400">
-                  {evt.timestamp}
-                </p>
-              </div>
-            ))}
           </div>
         </div>
       </div>

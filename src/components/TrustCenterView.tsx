@@ -39,6 +39,8 @@ export function TrustCenterView({
       acc + inv.fields.filter((f) => f.status === 'matched').length,
     0
   );
+  const coveragePct =
+    totalFields > 0 ? Math.round((verifiedFields / totalFields) * 100) : 0;
 
   const humanCorrections = auditLog.filter(
     (e) => e.category === 'correction'
@@ -114,11 +116,17 @@ export function TrustCenterView({
             </span>
             <ShieldCheck className="h-4 w-4 text-emerald-600" />
           </div>
-          <p className="mt-2 text-2xl font-semibold text-slate-900">
+          <p className="mt-2 text-2xl font-semibold text-slate-900 tabular-nums">
             {verifiedFields} / {totalFields} fields
           </p>
-          <p className="mt-1 text-xs text-slate-500">
-            Independently source-verified fields
+          <div className="mt-2 h-1.5 w-full rounded-full bg-slate-100 overflow-hidden">
+            <div
+              className="h-full rounded-full bg-[#16866A] transition-all"
+              style={{ width: `${coveragePct}%` }}
+            />
+          </div>
+          <p className="mt-1.5 text-xs text-slate-500">
+            Independently source-verified fields ({coveragePct}%)
           </p>
         </button>
 
